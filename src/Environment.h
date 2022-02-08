@@ -9,10 +9,12 @@ class Environment {
 public:
     std::string getExecutablePath();
     std::string getExternalCorePath();
-    bool isDX12();
-
-
+    bool isLateDX12();
+    bool isEarlyDX12();
     std::string getWorkingDirectory();
+
+protected:
+    std::string getVersionHash();
 };
 
 

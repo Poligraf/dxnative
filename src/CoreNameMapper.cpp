@@ -10,6 +10,8 @@ std::string CoreNameMapper::getNameForCore(const std::string &core) {
     base = basename(core.c_str());
 
     switch( hash(base.c_str()) ) {
+        case hash("cap32_libretro.so"):
+            return "cap32";
         case hash("fba-external_libretro.so"):
         case hash("fbalpha2012_libretro.so"):
             return "FB Alpha 2012";

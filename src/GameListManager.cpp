@@ -20,7 +20,7 @@ void GameListManager::parseGameList() {
         fread(&numberOfGames, 1, 4, rp);
         logger.log("Total: " + std::to_string(numberOfGames));
         for (int i=0; i < numberOfGames; i++) {
-            if (1==1 || !environment.isDX12() && dajoho::file_exists("/usr/bin/fba")) {
+            if (!environment.isEarlyDX12() && !environment.isLateDX12() && dajoho::file_exists("/usr/bin/fba")) {
                 fread(&game2, sizeof(game2), 1, rp);
                 logger.log(std::to_string(game2.coreType) + "|" + game2.rom + "|" + game2.label);
             } else {
@@ -53,7 +53,7 @@ std::string GameListManager::addGameToList(const std::string &romName, const std
             romTitlePre = romName.substr(0, romName.length() - 4);
         }
         std::string romTitle = romTitlePre + " ("+suffix+")";
-        if (1==1 || !environment.isDX12() && dajoho::file_exists("/usr/bin/fba")) {
+        if (!environment.isEarlyDX12() && !environment.isLateDX12() && dajoho::file_exists("/usr/bin/fba")) {
             Game2 game{};
             game.coreType = 512;
             strcpy(game.rom, dbRomPath.c_str());

@@ -28,7 +28,10 @@ std::string Environment::getWorkingDirectory() {
     return getExecutablePath();
 }
 
-bool Environment::isDX12() {
+
+
+bool Environment::isLateDX12() {
+    // TODO: migrate to getVersionHash()?
     // poor man's check to determine DX version. take an md5 of the version png :-)
     std::string verFile = "/usr/retroarch/ver.png";
     if (dajoho::file_exists(verFile)) {
@@ -39,4 +42,19 @@ bool Environment::isDX12() {
         }
     }
     return false;
+}
+
+bool Environment::isEarlyDX12() {
+    return (getVersionHash() == "a3aa39288b959e3b9590b2ed77ebc13d");
+}
+
+std::string Environment::getVersionHash() {
+    // poor man's check to determine DX version. take an md5 of the version png :-)
+    std::string verFile = "/timestamp";
+    if (dajoho::file_exists(verFile)) {
+        std::string content = dajoho::file_get_contents(verFile);
+        std::string hash = GetMD5String(content);
+        return hash;
+    }
+    return "";
 }
