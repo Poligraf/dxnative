@@ -38,11 +38,11 @@ GameListManager::GameListManager() {
     parseGameList();
 }
 
-std::string GameListManager::addGameToList(const std::string &romName, const std::string &suffix) {
+std::string GameListManager::addGameToList(std::string const &romFolder, std::string const &romName, std::string const &suffix) {
     if ((wp = fopen(addGameFile.c_str(), "rb+")) != nullptr) {
         fseek(wp, currentPosition, SEEK_SET);
 
-        std::string romHash = GetMD5String(environment.getWorkingDirectory() + romName).substr(0, 4);
+        std::string romHash = GetMD5String(romFolder + "/" + romName).substr(0, 4);
 
         std::string dbRomPath = "../../../tmp/" + romHash;  //WORKING FOR USB
 

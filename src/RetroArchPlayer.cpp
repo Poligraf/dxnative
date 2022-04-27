@@ -36,9 +36,11 @@ std::string RetroArchPlayer::findCustomSetting(std::string const& settingName, s
 void RetroArchPlayer::start() {
 
     // Set bios folder
-    std::string biosPath = environment.getWorkingDirectory();
-    biosPath.append("/../roms_pandory/bios");
-//    retroArchIni.setCustomSetting("system_directory", biosPath);
+    if (romInformation.custom) {
+        std::string biosPath = environment.getWorkingDirectory();
+        biosPath.append("/../roms_pandory/bios");
+        retroArchIni.setCustomSetting("system_directory", biosPath);
+    }
 
     std::string romName = romInformation.baseOriginalName;
     if (romName.empty()) {
@@ -82,9 +84,11 @@ void RetroArchPlayer::start() {
         // test this. in jamma-1a it was 1920x1080... which is uh, wrong?
         retroArchIni.setCustomSetting("custom_viewport_width", "1920");
         retroArchIni.setCustomSetting("custom_viewport_height", "1080");
+    }
 
-
-        std::string audioSync = findCustomSetting("cgaAudioSync", romName);
+    // audio sync bits for analogue connectors. Thanks @matt!
+    if (currentResolution == "384x224" || currentResolution == "640x480") {
+        std::string audioSync = findCustomSetting("analogAudioSync", romName);
         if (!audioSync.empty()) {
             retroArchIni.setCustomSetting("audio_driver", "alsa");
             retroArchIni.setCustomSetting("audio_resampler", "nearest");
@@ -96,7 +100,7 @@ void RetroArchPlayer::start() {
             }
         }
 
-        std::string videoSync = findCustomSetting("cgaVideoSync", romName);
+        std::string videoSync = findCustomSetting("analogVideoSync", romName);
         if (!videoSync.empty()) {
             if (videoSync != "on") {
                 retroArchIni.setCustomSetting("video_refresh_rate", videoSync);
@@ -104,7 +108,6 @@ void RetroArchPlayer::start() {
             retroArchIni.setCustomSetting("video_swap_interval", "1");
             retroArchIni.setCustomSetting("video_smooth", "true");
         }
-
     }
 
     if (!rotate.empty() && allowRotation == "true") {
@@ -158,6 +161,12 @@ void RetroArchPlayer::start() {
         retroArchOptions.setCustomSetting("puae_model_fd", "A500");
         retroArchOptions.setCustomSetting("puae_model_hd", "A1200");
     }
+
+    if (settingsManager.getSetting("disableDipswitches") == "true") {
+        retroArchOptions.setCustomSetting("fba-diagnostic-input", " ");
+        retroArchOptions.setCustomSetting("fbalpha2012_diagnostic_input", " ");
+    }
+
 
     // allow custom viewport dimensions
     std::string forceWidth = findCustomSetting("forceWidth", romName);
@@ -256,17 +265,20 @@ void RetroArchPlayer::start() {
         retroArchIni.generate();
     }
 
+    std::string firstOption = "--fullscreen";
     if (settingsManager.getSetting("debug") == "true") {
         system("cat /tmp/retroarch.cfg");
         //system("cat /tmp/retroarch.cfg > current_retroarch.cfg");
         system("cat /tmp/pandory-options.cfg");
         //system("busybox cp /tmp/addgame_list ./");
-        //system("busybox cp -rf /tmp/ ./");
+
+        firstOption = "--verbose";
     }
     if (romInformation.custom) {
         dajoho::file_put_contents("/tmp/pandory_custom", "1");
     }
-    std::string cmd = "/usr/bin/retroarch --verbose -c /tmp/retroarch.cfg -L " + romInformation.core + " " + token + " 2>&1";
+
+    std::string cmd = "/usr/bin/retroarch "+firstOption+" -c /tmp/retroarch.cfg -L " + romInformation.core + " " + token + " 2>&1";
     logger.log("RETROARCH CMD: " + cmd);
     system(cmd.c_str());
 }

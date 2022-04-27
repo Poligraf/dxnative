@@ -45,7 +45,8 @@ bool Environment::isLateDX12() {
 }
 
 bool Environment::isEarlyDX12() {
-    return (getVersionHash() == "a3aa39288b959e3b9590b2ed77ebc13d");
+    std::string sysHash = getVersionHash();
+    return (sysHash == "a3aa39288b959e3b9590b2ed77ebc13d" || sysHash == "f4306e9a5d9edd29d8206cbea81b4ff6");
 }
 
 std::string Environment::getVersionHash() {

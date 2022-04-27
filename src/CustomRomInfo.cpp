@@ -5,10 +5,12 @@
 
 romData CustomRomInfo::getRomInfo(const std::string &defaultCore) {
     std::string currentRom = emulatorSettings.getCurrentRom();
+    // for debugging purposes
     if (dajoho::file_exists("/home/dajoho")) {
-        currentRom = "/tmp/2.zip";
+        currentRom = "/tmp/1d60.zip";
     }
     std::size_t found = currentRom.find("/tmp/");
+
     romData romInfo;
     romInfo.custom = false;
     romInfo.core = defaultCore;

@@ -20,7 +20,7 @@ void RomFolderTransmogrifier::parseRom(std::string const &romFolder, std::string
     }
 
     if (!coreInformation.core.empty()) {
-        std::string romHash = gameListManager.addGameToList(romFileName, coreInformation.suffix);
+        std::string romHash = gameListManager.addGameToList(romFolder, romFileName, coreInformation.suffix);
         if (!romHash.empty()) {
             xmlConfigWriter.write(romHash, coreBase, coreInformation, romPath);
         }

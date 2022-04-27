@@ -27,6 +27,6 @@ protected:
     void parseGameList();
 public:
     GameListManager();
-    std::string addGameToList(std::string const &romName, std::string const &suffix);
+    std::string addGameToList(std::string const &romFolder, std::string const &romName, std::string const &suffix);
 };
 #endif //DXNATIVE_GAMELISTMANAGER_H

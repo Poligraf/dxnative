@@ -49,13 +49,21 @@ void DXNative::main() {
                 limit = std::strtol(loopCount.c_str(), &ptr, 10);
             }
             if (musicCount < limit) {
-                if (dajoho::file_exists("/tmp/retro_tmp")) {
+           //     if (dajoho::file_exists("/tmp/retro_tmp")) {
                     // quit if a game is started
-                    sleep(20);
-                    exit(0);
+             //       logger.log("Exiting because retro_tmp was present");
+               //     sleep(20);
+                 //   exit(0);
+                //}
+
+                // make a playlist as long as the music limit
+                tools.shell("rm -f /tmp/pandory_tracks");
+                for (int i=0;i<limit;i++) {
+                    tools.shell("cd music && ls | sed -n \"$((RANDOM%$(ls | wc -l)+1))p\" > /tmp/pandory_track");
+                    tools.shell("echo $(pwd)/music/$(cat /tmp/pandory_track) >> /tmp/pandory_tracks");
                 }
-                tools.shell("cd music && ls | sed -n \"$((RANDOM%$(ls | wc -l)+1))p\" > /tmp/pandory_track");
-                tools.shell("cat /tmp/pandory_track");
+
+                tools.shell("cat /tmp/pandory_tracks");
                 std::string mplayerPort;
                 std::string volume = settingsManager.getSetting("musicVolume");
                 if (volume.empty()) {
@@ -66,7 +74,7 @@ void DXNative::main() {
                 } else {
                     mplayerPort = "-ao alsa:device=internal";
                 }
-                system(std::string("sleep 2 && mplayer -slave -idle -softvol -volume "+volume+" "+mplayerPort+" music/$(cat /tmp/pandory_track) 2>&1").c_str());
+                tools.shell(std::string("sleep 2 && mplayer -slave -idle -softvol -volume "+volume+" "+mplayerPort+" -playlist /tmp/pandory_tracks 2>&1").c_str());
                 musicCount++;
             }
         }
@@ -87,6 +95,7 @@ void DXNative::main() {
         }
 
         logger.log("STARTING GAMEMENU");
+
         if (!dajoho::file_exists("/tmp/pandory.done")) {
             if (dajoho::file_exists("/sdcard/roms_pandory") && dajoho::file_exists("/media/usb0/roms_pandory")) {
                 bindMounter.mount("/media/usb0/roms_pandory/", "/sdcard/roms_pandory");
@@ -193,7 +202,6 @@ void DXNative::main() {
 
     if (mode == "retroarch") {
         logger.log("Starting ROM:" + emulatorSettings.getCurrentRom() + " with core " + customRomData.core);
-
         if (customRomData.core.substr(0,5) == "shell") {
             logger.log("Running SHELL:");
             tools.shell("bash \"" + customRomData.originalName + "\"");

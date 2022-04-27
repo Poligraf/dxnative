@@ -19,6 +19,8 @@ std::string CoreNameMapper::getNameForCore(const std::string &core) {
             return "Beetle PCE Fast";
         case hash("pcsx_rearmed_libretro.so"):
             return "PCSX-ReARMed";
+        case hash("mame2003_plus_libretro.so"):
+            return "MAME 2003-Plus";
         case hash("mame2003_libretro.so"):
             return "mame2003";
         case hash("tgbdual_libretro.so"):
