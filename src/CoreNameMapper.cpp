@@ -15,6 +15,8 @@ std::string CoreNameMapper::getNameForCore(const std::string &core) {
         case hash("fba-external_libretro.so"):
         case hash("fbalpha2012_libretro.so"):
             return "FB Alpha 2012";
+        case hash("fbneo_libretro.so"):
+            return "FinalBurn Neo";
         case hash("mednafen_pce_fast_libretro.so"):
             return "Beetle PCE Fast";
         case hash("pcsx_rearmed_libretro.so"):

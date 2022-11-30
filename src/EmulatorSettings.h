@@ -14,6 +14,7 @@ public:
     void disableHdFilter();
     void disableAutoCredits();
     void disableScanlines();
+    void enableScanlines();
     bool scanlinesEnabled();
     bool hdmiConnected();
 

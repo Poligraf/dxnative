@@ -33,6 +33,11 @@ void EmulatorSettings::disableScanlines() {
     filePatcher.patch("/tmp/retro_tmp", 772, 1, "\\x00");
 }
 
+void EmulatorSettings::enableScanlines() {
+    /* Turn on scanlines */
+    filePatcher.patch("/tmp/retro_tmp", 772, 1, "\\x01");
+}
+
 uint8_t EmulatorSettings::getSetting(int offset) {
     FILE *fp;
     fp = fopen("/tmp/retro_tmp", "rb");

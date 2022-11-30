@@ -196,6 +196,11 @@ void RetroArchPlayer::start() {
     }
 
     // make scanlines a thing
+    // special case for vertical machines with force-off scanlines
+    if (findCustomSetting("forceScanlines", romName) == "true") {
+        emulatorSettings.enableScanlines();
+    }
+
     if (emulatorSettings.scanlinesEnabled()) {
         logger.log("Scanlines are enabled in settings.");
         if (findCustomSetting("useBetterScanlines", romName) == "true") {
