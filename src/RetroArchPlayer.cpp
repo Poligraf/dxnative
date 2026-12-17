@@ -228,6 +228,16 @@ void RetroArchPlayer::start() {
     tools.shell("busybox rm -rf /tmp/remappings/*");
     if (!keymap.empty() && dontFuckWithControls != "true") {
         std::string coreName = coreNameMapper.getNameForCore(romInformation.core);
+        if (coreName.empty()) {
+            // Core not in the built-in table: take the name RetroArch uses for its
+            // remap folder (the core's "corename" in its .info) from pandory.xml:
+            //   <emulator suffix="SNES" folder="snes" core="snes9x" corename="Snes9x" keymap="..."/>
+            // (also allowed on a <rom> entry).
+            coreName = findCustomSetting("corename", romName);
+            if (!coreName.empty()) {
+                logger.log("CoreName taken from pandory.xml: " + coreName);
+            }
+        }
         logger.log("CoreName for "+romName+" is: "+coreName);
         if (!coreName.empty()) {
             std::string remapFolder = "/tmp/remappings/" + coreName;
