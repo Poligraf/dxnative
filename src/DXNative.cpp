@@ -204,6 +204,12 @@ void DXNative::main() {
         logger.log("Starting ROM:" + emulatorSettings.getCurrentRom() + " with core " + customRomData.core);
         if (customRomData.core.substr(0,5) == "shell") {
             logger.log("Running SHELL:");
+
+            // Fix relaunch of the previous script: gamemenu only deletes the stale
+            // /tmp/retro_tmp when /tmp/pandory_custom exists, and shell games never
+            // created it. Written before the script runs so a crash is covered too.
+            dajoho::file_put_contents("/tmp/pandory_custom", "1");
+
             tools.shell("bash \"" + customRomData.originalName + "\"");
         } else {
             RetroArchPlayer retroArchPlayer;
